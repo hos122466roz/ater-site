@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #14100c;
+  --bg-secondary: #0e0b09;
+  --bg-surface: #1c1612;
+  --bg-card: #241c16;
+  --primary: #c6a15a;
+  --secondary: #f0ddb8;
+  --text-primary: #f8f3ea;
+  --text-muted: #d7c4a0;
+  --border: rgba(198, 161, 90, 0.28);
+  --success: #4e8a58;
+  --warning: #c99128;
+  --danger: #b34747;
 }
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #f6efe3;
+  --bg-secondary: #fbf7f1;
+  --bg-surface: #efe4d2;
+  --bg-card: #fffdf8;
+  --primary: #8c6424;
+  --secondary: #3a2916;
+  --text-primary: #1c140e;
+  --text-muted: #6e5b46;
+  --border: rgba(140, 100, 36, 0.28);
+  --success: #2f7a45;
+  --warning: #a56b10;
+  --danger: #a33b3b;
+}
+
+/* ===========================
+   Dark Theme
+=========================== */
+
+/* .dark {
+  --background: #0c0a09;
+  --background-secondary: #171311;
+
+  --surface: #1b1714;
+  --surface-secondary: #25201c;
+
+  --foreground: #f7f2eb;
+  --foreground-secondary: #d0c3ae;
+  --muted: #968a79;
+
+  --primary: #c9a55b;
+  --primary-hover: #d8b66d;
+  --primary-foreground: #0c0a09;
+
+  --wood: #8a5a3c;
+  --wood-light: #a46f49;
+
+  --border: #3b3128;
+
+  --success: #6ba56f;
+  --warning: #d3a24a;
+  --danger: #d16a6a;
+} */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-card: var(--bg-card);
 
+  --color-primary: var(--primary);
+
+  --color-secondary: var(--secondary);
+
+  --color-text-primary: var(--text-primary);
+
+  --color-text-muted: var(--text-muted);
+
+  --color-muted: var(--muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --radius-12: 12px;
+  --radius-24: 24px;
+  --transition-2s: 2s;
+
+  --font-dana: "Dana", sans-serif;
+  --font-dana-medium: "Dana Medium", sans-serif;
+  --font-dana-demibold: "Dana DemiBold", sans-serif;
+  --color-white-f3: #f3f3f3;
+
+  --font-morabba-light: "Morabba Light", sans-serif;
+  --font-morabba-medium: "Morabba Medium", sans-serif;
+  --font-morabba-bold: "Morabba Bold", sans-serif;
+}
+@layer components {
+  @font-face {
+    font-family: "Dana";
+    src: url("../public/fonts/Dana/woff2/DanaFaNum-Regular.woff2")
+      format("woff2");
+  }
+  @font-face {
+    font-family: "Dana DemiBold";
+    src: url("../public/fonts/Dana/woff2/DanaFaNum-DemiBold.woff2")
+      format("woff2");
+  }
+  @font-face {
+    font-family: "Dana Medium";
+    src: url("../public/fonts/Dana/woff2/DanaFaNum-Medium.woff2")
+      format("woff2");
+  }
+
+  @font-face {
+    font-family: "Morabba Light";
+    src: url("../public/fonts/Morabba/woff2/Morabba-Light.woff2")
+      format("woff2");
+  }
+  @font-face {
+    font-family: "Morabba Medium";
+    src: url("../public/fonts/Morabba/woff2/Morabba-Medium.woff2")
+      format("woff2");
+  }
+  @font-face {
+    font-family: "Morabba Bold";
+    src: url("../public/fonts/Morabba/woff2/Morabba-Bold.woff2") format("woff2");
+  }
+}
+/* 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  direction: rtl;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 2px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+.container {
+  @apply mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8;
+}
+.header {
+  @apply fixed inset-x-2 top-2 z-40 flex items-center justify-between gap-2 rounded-2xl border border-primary/25 bg-bg-primary/90 px-3 py-2 backdrop-blur-md sm:inset-x-4 sm:px-5;
+}
+button {
+  /* border: none; */
+  outline: none;
+}
+
+.grid-product {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-8;
+}
+.Toastify__toast-container {
+  @apply !font-dana;
+}
+
+.box {
+  @apply bg-white flex p-[1rem] mb-8 rounded-12;
+}
+button {
+  cursor: pointer;
+}
+
+.article-body {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 2.15;
+}
+
+.article-body > * + * {
+  margin-top: 1rem;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  color: var(--secondary);
+  font-family: "Morabba Medium", sans-serif;
+  line-height: 1.7;
+}
+
+.article-body h2 {
+  font-size: 1.7rem;
+  margin-top: 2rem;
+}
+
+.article-body h3 {
+  font-size: 1.35rem;
+}
+
+.article-body a {
+  color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-right: 1.25rem;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body blockquote {
+  border-right: 3px solid var(--primary);
+  color: var(--text-muted);
+  padding-right: 1rem;
+}
+
+.article-body img {
+  border-radius: 16px;
+  height: auto;
+  max-width: 100%;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--bg-card);
+  padding: 1rem;
 }

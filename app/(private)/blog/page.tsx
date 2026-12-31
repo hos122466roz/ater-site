@@ -5,6 +5,7 @@ import Pagination from "@/components/common/pagination/Pagination";
 import { blogHref, getBlogList } from "@/lib/blogs";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
+import Head from "@/components/common/head/Head";
 
 export const revalidate = 120;
 
@@ -49,6 +50,13 @@ export async function generateMetadata({
       title: "مجله آتر",
       description,
       siteName: "آتر",
+      images: [{ url: "/images/head/blog-head.png", alt: "مجله آتر" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "مجله آتر",
+      description,
+      images: ["/images/head/blog-head.png"],
     },
     robots: {
       index: indexable,
@@ -98,17 +106,11 @@ const Page = async ({ searchParams }: BlogPageProps) => {
   return (
     <main>
       <JsonLd data={jsonLd} />
-      <header className="border-b border-primary/20 bg-bg-primary pt-32 pb-10">
-        <div className="container !py-0">
-          <p className="mb-3 text-sm text-primary">مجله آتر</p>
-          <h1 className="font-morabba-bold text-4xl text-secondary sm:text-6xl">
-            روایت عود و رایحه
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-9 text-text-muted">
-            {description}
-          </p>
-        </div>
-      </header>
+      <Head
+        image={"/images/head/blog-head.png"}
+        dec="مجله آتر؛ مقاله‌هایی درباره عود طبیعی عمان، رایحه، روش نگهداری و فرهنگ شرقی."
+        title="مجله آتر"
+      />
 
       <div className="container">
         <BlogToolbar search={params.search} sort={params.sort} />

@@ -1,25 +1,25 @@
 import Head from "@/components/common/head/Head";
-import React, { Suspense } from "react";
-import imageUrl from "@/public/images/head/ChatGPT Image ۲۳ مرداد ۱۴۰۵، ۱۷_۱۵_۰۶.png";
-import SendGiftForm from "@/components/templates/gift-page/SendGiftForm";
+import GiftSteps from "@/components/templates/gift-page/GiftSteps";
+import { pageMetadata } from "@/lib/seo";
+import imageUrl from "@/public/images/head/gift-head.png";
+
+export const metadata = pageMetadata({
+  title: "ارسال هدیه",
+  description:
+    "ارسال هدیه عود آتر؛ رایحه‌ای ماندگار برای عزیزانتان با ثبت کد سفارش و مشخصات گیرنده.",
+  path: "/gift-page",
+  image: "/images/head/gift-head.png",
+});
 
 const Page = () => {
   return (
     <div>
       <Head
         image={imageUrl}
-        dec="شما میتوانید پس از سفارش یک محصول با وارد کردن کد سفارش و اطلاعات مربوط به شخص دیگر، نمیه گمشده سفارش خودتون رو براشون بفرستید  "
-        title="ارسال نمیه گمشده"
+        title="در یاد عزیزانت بمون"
+        dec="رایحه‌ای براشون هدیه بفرست که هر بار حسش می‌کنن، یاد تو بیفتن. فقط کد سفارش و مشخصات عزیزت رو وارد کن."
       />
-      <Suspense
-        fallback={
-          <div className="flex min-h-[60vh] items-center justify-center text-primary">
-            در حال بارگذاری صفحه هدیه...
-          </div>
-        }
-      >
-        <SendGiftForm />
-      </Suspense>
+      <GiftSteps />
     </div>
   );
 };

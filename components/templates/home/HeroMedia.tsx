@@ -8,7 +8,7 @@ const MOBILE_VIDEO = "/images/hero/mobile.mp4";
 const FADE_MS = 1000;
 
 const mediaClass =
-  "absolute inset-0 h-full w-full object-cover object-[22%_center] md:object-center";
+  "absolute inset-0 h-full w-full object-cover object-center md:object-[22%_center] lg:object-center";
 
 const HeroMedia = () => {
   const [src, setSrc] = useState<string | null>(null);

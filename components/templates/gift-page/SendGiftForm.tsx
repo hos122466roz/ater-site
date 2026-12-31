@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
+
 import {
   Send,
-  Loader2,
   AlertCircle,
   CheckCircle2,
   Gift,
@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Api } from "@/config/api";
 import { axiosClient } from "@/lib/axios-client.ts";
+import Spinner from "@/components/common/spinner/Spinner";
 
 interface FormValues {
   senderName: string;
@@ -127,8 +128,8 @@ const SectionHeader = ({
 );
 
 const SendGiftForm = () => {
-  const searchParams = useSearchParams();
-  const code = searchParams.get("code");
+const params = useParams<{ code: string }>();
+const code = params.code; 
 
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [checking, setChecking] = useState(true);
@@ -199,7 +200,7 @@ const SendGiftForm = () => {
   if (checking) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-primary">
-        <Loader2 size={42} className="animate-spin" />
+        <Spinner size={48} />
         <p>در حال بررسی اعتبار کد هدیه...</p>
       </div>
     );
@@ -412,7 +413,7 @@ const SendGiftForm = () => {
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-medium text-bg-secondary transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? (
-            <Loader2 size={18} className="animate-spin" />
+            <Spinner size={18} />
           ) : (
             <Send size={18} />
           )}

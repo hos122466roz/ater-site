@@ -10,14 +10,17 @@ interface Product {
   description: string;
   content: string;
   price: number;
-  cover: {
+  cover?: {
     url: string;
-    filename: string;
-    originalName: string;
-  };
-  category:{
-    name:string
-  }
+    filename?: string;
+    originalName?: string;
+  } | null;
+  mainImage?: {
+    url: string;
+  } | null;
+  category?: {
+    name: string;
+  } | null;
 }
 
 interface ProductDetailsProps {
@@ -42,10 +45,10 @@ const benefits = [
 ];
 
 const ProductDetails = ({ product, cart }: ProductDetailsProps) => {
-  const imageUrl = new URL(
-    product.cover.url,
-    process.env.NEXT_PUBLIC_API_URL,
-  ).toString();
+  const imagePath = product.mainImage?.url || product.cover?.url || "";
+  const imageUrl = imagePath
+    ? new URL(imagePath, process.env.NEXT_PUBLIC_API_URL).toString()
+    : "/images/logo/logo.png";
   const content = product.content?.replace(/<[^>]*>/g, "").trim();
 
   return (

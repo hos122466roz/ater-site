@@ -54,4 +54,13 @@ export const Api = {
     get: (id: number | string) => `/blogs/${id}`,
     comments: (id: number | string) => `/blogs/${id}/comments`,
   },
+  gallery: {
+    list: "/gallery",
+    mine: "/gallery/mine",
+    profile: "/gallery/profile",
+    get: (id: number | string) => `/gallery/${id}`,
+    comments: (id: number | string) => `/gallery/${id}/comments`,
+    upload: "/gallery/upload",
+    create: "/gallery",
+  },
 };

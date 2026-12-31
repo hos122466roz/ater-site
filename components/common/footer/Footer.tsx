@@ -19,9 +19,13 @@ const Footer = () => {
         <div>
           <h6 className="text-xl text-secondary">دسترسی سریع</h6>
           <div className="w-20 h-1 bg-primary my-4"></div>
-          <nav className="flex flex-col gap-3 text-secondary" aria-label="پاورقی">
+          <nav
+            className="flex flex-col gap-3 text-secondary"
+            aria-label="پاورقی"
+          >
             <Link href="/products">محصولات</Link>
             <Link href="/blog">مجله</Link>
+            <Link href="/explore">از نگاه شما</Link>
             <Link href="/gift-page">ارسال هدیه</Link>
           </nav>
         </div>
@@ -31,7 +35,13 @@ const Footer = () => {
           <div className="*:flex space-y-6 *:gap-x-4 *:items-center">
             <div className="text-secondary">
               <PhoneCall />
-              <Link href={"tel:+989120409640"}>09120409640</Link>
+
+              <Link href={"tel:+989139587385"}>09139587385</Link>
+            </div>
+            <div className="text-secondary">
+              <PhoneCall />
+
+              <Link href={"tel:+989140417385"}>09140418573</Link>
             </div>
             <div className="text-secondary">
               <Mail />{" "}
@@ -42,7 +52,7 @@ const Footer = () => {
             <div className="text-secondary">
               <MapPinCheckInside />{" "}
               <Link href={"mailto:ater.oud405@gmail.com"}>
-                اصفهان - خیابان جی{" "}
+                اصفهان -  مشتاق سوم - لاله غربی - کوچه علی خانی شرقی{" "}
               </Link>
             </div>
           </div>

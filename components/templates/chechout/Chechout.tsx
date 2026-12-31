@@ -16,6 +16,7 @@ import InvoiceView, {
   CheckoutOrder,
 } from "./main-checkout/InvoiceView";
 import ErrorState from "@/components/common/error-state/ErrorState";
+import Spinner from "@/components/common/spinner/Spinner";
 
 const PENDING_CHECKOUT_KEY = "ater-pending-checkout";
 
@@ -265,7 +266,8 @@ const Chechout = () => {
           )}
 
           {showingInvoice && invoiceLoading && (
-            <div className="rounded-12 border border-secondary px-6 py-10 text-center text-primary">
+            <div className="flex flex-col items-center gap-4 rounded-12 border border-secondary px-6 py-10 text-center text-primary">
+              <Spinner size={42} />
               در حال دریافت فاکتور...
             </div>
           )}

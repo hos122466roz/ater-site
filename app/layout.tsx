@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+} from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,40 +20,48 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteDescription =
-  "آتر، عود طبیعی و اصیل عمان را با روایتی از رایحه، سنت و هنر شرقی عرضه می‌کند.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "آتر | عود طبیعی عمان",
-    template: "%s | آتر",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: siteDescription,
-  applicationName: "آتر",
-  authors: [{ name: "آتر" }],
-  creator: "آتر",
-  alternates: {
-    canonical: "/",
-  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "shopping",
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    siteName: "آتر",
-    title: "آتر | عود طبیعی عمان",
-    description: siteDescription,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: siteUrl(),
+    images: [{ url: DEFAULT_OG_IMAGE, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "آتر | عود طبیعی عمان",
-    description: siteDescription,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: DEFAULT_OG_IMAGE,
   },
 };
+
 import { ToastContainer } from "react-toastify";
 import { Toaster } from "react-hot-toast";
 import DeleteModal from "@/components/modals/delete-modal/DeleteModal";
@@ -73,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         {/* <ToastContainer /> */}
-        <DeleteModal/>
+        <DeleteModal />
       </body>
     </html>
   );

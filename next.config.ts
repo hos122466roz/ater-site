@@ -11,7 +11,22 @@ const nextConfig: NextConfig = {
         port: "8080",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "api.ater.shop",
+        pathname: "/uploads/**",
+      },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ater.shop" }],
+        destination: "https://ater.shop/:path*",
+        permanent: true,
+      },
+    ];
   },
 };
 

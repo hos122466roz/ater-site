@@ -1,4 +1,4 @@
-import { Home, ShoppingBag, Newspaper, Gift } from "lucide-react";
+import { Home, ShoppingBag, Newspaper, Gift, Info, Images } from "lucide-react";
 
 export const menuHeader = [
   {
@@ -20,9 +20,21 @@ export const menuHeader = [
     icon: Newspaper,
   },
   {
+    title: "از نگاه شما",
+    id: 5,
+    href: "/explore",
+    icon: Images,
+  },
+  {
     title: "ارسال هدیه ",
     id: 4,
     href: "/gift-page",
     icon: Gift,
+  },
+  {
+    title: " درباره ما ",
+    id: 6,
+    href: "/about",
+    icon: Info,
   },
 ];

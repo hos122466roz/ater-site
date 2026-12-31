@@ -8,6 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "پروفایل من",
   description: "حساب کاربری و سفارش‌های آتر",
+  robots: { index: false, follow: false },
 };
 
 export default async function ProfileLayout({

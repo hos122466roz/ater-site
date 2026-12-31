@@ -30,7 +30,7 @@ const ButtonFill = ({
       type={type}
     >
       {isLoading ? (
-        <Spinner />
+        <Spinner size={22} />
       ) : (
         <>
           {" "}

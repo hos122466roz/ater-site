@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import AddToCart from "../../buttons/AddToCart";
 import { useCartStore } from "@/hooks/useCartStore";
 import { useRouter } from "next/navigation";
+import Spinner from "../../spinner/Spinner";
 
 interface CartProduct {
   _id: string;
@@ -98,7 +99,8 @@ const BagBtn = () => {
           {/* Loading */}
 
           {loading && (
-            <div className="flex justify-center py-8">
+            <div className="flex flex-col items-center justify-center gap-3 py-8">
+              <Spinner size={36} />
               <span className="text-sm text-gray-500">
                 در حال دریافت سبد خرید...
               </span>

@@ -9,6 +9,7 @@ import {
   Lock,
   LogOut,
   Gift,
+  Images,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,6 +33,12 @@ const menuItems = [
     title: "سفارش‌های هدیه",
     link: "/profile/gifts",
     icon: Gift,
+  },
+  {
+    id: "posts",
+    title: "پست‌های من",
+    link: "/profile/posts",
+    icon: Images,
   },
   {
     id: "favorites",

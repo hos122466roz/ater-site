@@ -1,4 +1,4 @@
-import { absoluteUrl, siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -9,6 +9,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/profile", "/checkout", "/auth", "/gift-page/"],
     },
     sitemap: absoluteUrl("/sitemap.xml"),
-    host: siteUrl(),
   };
 }
